@@ -1,0 +1,25 @@
+version: "3.7"
+services:
+
+  operator-nodejs:
+    build: .
+    container_name: ${APP_NAME}-nodejs
+    volumes:
+      - ./:/usr/share/nodejs
+    ports:
+      - "${HTTP_PORT}:3000"
+    command: "yarn dev"
+
+  arbot-mongo-db:
+    container_name: ${APP_NAME}-mongo-db
+    volumes:
+      #- "./mongodb/.data/db:/data/db"
+      - "./mongo-init.js:/docker-entrypoint-initdb.d/mongo-init.js"
+    image: mongo
+    restart: always
+    ports:
+      - "${DB_PORT}:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${DB_USER}
+      MONGO_INITDB_ROOT_PASSWORD: ${DB_PASS}
+      MONGO_INITDB_DATABASE: ${DB_DATABASE}

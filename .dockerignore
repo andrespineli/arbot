@@ -1,0 +1,7 @@
+./dist
+./docker-compose.yml
+./k8s
+./doc
+./coverage
+./junit.xml
+./.env

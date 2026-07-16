@@ -1,0 +1,6 @@
+dist
+node_modules
+mongodb
+history.txt
+coverage
+junit.xml
